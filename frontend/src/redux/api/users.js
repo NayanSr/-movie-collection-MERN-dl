@@ -31,9 +31,18 @@ export const userApiSlice= apiSlice.injectEndpoints({
                 url: `${USER_URL}/profile`,
                 method:"PUT",
                 body:data,
-            })
-        })
+            }),
+        }),
+
+		  getUsers: builder.query({
+			query:()=>({
+				url: USER_URL
+			})
+		  })
+
+
     })
+
 })
 
-export const {useLoginMutation, useRegisterMutation, useLogoutMutation, useProfileMutation} = userApiSlice;
+export const {useLoginMutation, useRegisterMutation, useLogoutMutation, useProfileMutation, useGetUsersQuery} = userApiSlice;
